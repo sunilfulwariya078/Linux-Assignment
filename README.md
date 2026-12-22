@@ -1,112 +1,106 @@
 # 🐧 Linux Assignments
 
-\<h1 align="center">Linux Shell Scripting Lab\</h1>
+### Linux Shell Scripting Lab
 
-\<p align="center">   \<b>A Complete Collection of Linux Practical Assignments\</b> \</p>
+**A Complete Collection of Linux Practical Assignments**
 
-\<p align="center">   ![Linux]\([https://img.shields.io/badge/Linux-Shell%20Scripting-FCC624?style=for-the-badge&logo=linux&logoColor=black](https://img.shields.io/badge/Linux-Shell%20Scripting-FCC624?style=for-the-badge\&logo=linux\&logoColor=black))   ![HTML5]\([https://img.shields.io/badge/HTML5-Website-E34F26?style=for-the-badge&logo=html5&logoColor=white](https://img.shields.io/badge/HTML5-Website-E34F26?style=for-the-badge\&logo=html5\&logoColor=white))   ![CSS3]\([https://img.shields.io/badge/CSS3-Styling-1572B6?style=for-the-badge&logo=css3&logoColor=white](https://img.shields.io/badge/CSS3-Styling-1572B6?style=for-the-badge\&logo=css3\&logoColor=white))   ![BCA]\([https://img.shields.io/badge/BCA-1st%20Semester-7057C8?style=for-the-badge](https://img.shields.io/badge/BCA-1st%20Semester-7057C8?style=for-the-badge)) \</p>
+![Linux](https://img.shields.io/badge/Linux-Shell_Scripting-FCC624?style=for-the-badge&logo=linux&logoColor=black)
+![HTML5](https://img.shields.io/badge/HTML5-Website-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-Styling-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![BCA](https://img.shields.io/badge/BCA-1st_Semester-7057C8?style=for-the-badge)
 
 ---
 
-## 🌐 Live Preview
+## 🌐 Live Website
 
-[**🚀 Open Linux Assignments Website**](https://linux-assignment.netlify.app/)
+🚀 **[Visit Linux Assignments Website](https://linux-assignment.netlify.app/)**
 
-Explore all 12 practical assignments with their source code and output.
+---
 
 ## 📖 About The Project
 
-**Linux Assignments** is a student practical project developed as part of the BCA 1st Semester curriculum at **Dezyne École College**.
+Linux Assignments is a practical academic project developed as part of the **BCA 1st Semester** curriculum at **Dezyne École College**.
 
-This website provides an organized collection of Linux Shell Scripting programs. Users can easily navigate through assignments and view their respective source codes and outputs in a clean, modern interface.
+This website contains 12 Linux Shell Scripting practical assignments. Each assignment provides its source code and corresponding output in an organized and easy-to-understand format.
 
-## ✨ Key Features
+## ✨ Features
 
-- 📚 12 Linux Shell Scripting Assignments.
-- 💻 Easy-to-read source code sections.
-- 🖥️ Separate program output display.
-- 🎨 Modern and attractive user interface.
-- 🌙 Dark-themed code editor design.
-- 📱 Responsive layout for different screen sizes.
-- ⚡ Simple and user-friendly navigation.
-- 🔍 Quick access to individual assignments.
+- 📚 12 Linux Practical Assignments
+- 💻 Well-organized Shell Script Code
+- 🖥️ Separate Output Sections
+- 🎨 Modern and Professional UI
+- 🌙 Dark Code Editor Design
+- 📱 Responsive Website Layout
+- ⚡ Easy Assignment Navigation
+- 🚀 Hosted on Netlify
 
-## 📂 Assignment Directory
+---
 
-| No. | Practical Assignment                        |
-| :-: | ------------------------------------------- |
-|  01 | Sum of Three Digit Number                   |
-|  02 | Calculate Student Percentage                |
-|  03 | Find Largest of Two Numbers                 |
-|  04 | Difference Between Eldest and Youngest Age  |
-|  05 | Calculator Using Case Statement             |
-|  06 | Factorial of a Number                       |
-|  07 | Reverse of a Number                         |
-|  08 | Sort 10 Numbers in Ascending Order          |
-|  09 | Count Prime Numbers in an Array             |
-|  10 | Concatenate Two Strings                     |
-|  11 | Convert String into Uppercase and Lowercase |
-|  12 | Check Armstrong Number                      |
+## 📂 Assignment List
+
+| No. | Assignment Name |
+|:---:|---|
+| 01 | Sum of Three Digit Number |
+| 02 | Calculate Student Percentage |
+| 03 | Find Largest of Two Numbers |
+| 04 | Difference Between Eldest and Youngest Age |
+| 05 | Calculator Using Case Statement |
+| 06 | Factorial of a Number |
+| 07 | Reverse of a Number |
+| 08 | Sort 10 Numbers in Ascending Order |
+| 09 | Count Prime Numbers in an Array |
+| 10 | Concatenate Two Strings |
+| 11 | Convert String into Uppercase and Lowercase |
+| 12 | Check Armstrong Number |
+
+---
 
 ## 🛠️ Technologies Used
 
-| Technology      | Purpose                    |
-| --------------- | -------------------------- |
-| HTML5           | Website Structure          |
-| CSS3            | Website Styling and Layout |
-| Shell Scripting | Linux Practical Programs   |
-| Netlify         | Website Deployment         |
+| Technology | Purpose |
+|---|---|
+| HTML5 | Website Structure |
+| CSS3 | Styling and Layout |
+| Shell Scripting | Linux Practical Programs |
+| Netlify | Website Hosting |
 
-## 🚀 Getting Started
+---
 
-Follow these steps to run the project locally.
+## 🚀 How to Run
 
-**1. Clone the Repository**
+1. Download or clone this repository.
+2. Open the project folder in VS Code.
+3. Open `index.html` in your browser.
+4. Select any assignment.
+5. View its source code and output.
 
-```bash
-git clone YOUR-GITHUB-REPOSITORY-LINK
-```
-
-**2. Open the Project Folder**
-
-```bash
-cd Linux-Assignments
-```
-
-**3. Run the Website**
-
-Open `index.html` in your web browser.
+---
 
 ## 🎯 Project Objective
 
-The objective of this project is to present Linux Shell Scripting practical programs in an organized and accessible format.
+The main objective of this project is to make Linux practical assignments easy to access, understand, and explore through a simple and interactive website.
 
-It helps students explore programming logic, understand shell commands, and view practical program outputs.
+---
 
-## 👨‍🎓 Developer Information
+## 👨‍💻 Developer
 
 **Sunil Fulwariya**
 
-- 🎓 Course: Bachelor of Computer Applications (BCA)
-- 📚 Semester: 1st Semester
-- 🏫 College: Dezyne École College
-- 💻 Project: Linux Assignments Website
+🎓 BCA – 1st Semester  
+🏫 Dezyne École College  
+💻 Linux Shell Scripting Project
 
 ## 🔗 Connect With Me
 
 - **GitHub:** [Sunil Fulwariya](https://github.com/sunilfulwariya078)
-- **Portfolio:** [Visit My Portfolio](https://sunilfulwariya078.github.io/Portfolio/)
+- **Portfolio:** [My Portfolio](https://sunilfulwariya078.github.io/Portfolio/)
 
 ---
 
-\<p align="center">
-&#x20; \<b>Developed with ❤️ by Sunil Fulwariya\</b>
-\</p>
+### ⭐ Support
 
-\<p align="center">
-&#x20; ⭐ If you find this project useful, consider giving it a star!
-\</p>
+If you like this project, don't forget to give it a ⭐ on GitHub!
 
-\<p align="center">
-&#x20; © 2026 Sunil Fulwariya | Linux Shell Scripting Assignments
-\</p>
+**Made with ❤️ by Sunil Fulwariya**
+
+© 2026 Sunil Fulwariya. All Rights Reserved.
