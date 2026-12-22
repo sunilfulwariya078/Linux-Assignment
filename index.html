@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linux Lab | Shell Programming Portfolio</title>
+    <style>
+
+:root{
+ --ink:#20243a;--muted:#70758b;--paper:#f6f5f1;--white:#fff;
+ --accent:#6558d3;--accent2:#9a8ff0;--line:#e8e6ef;
+ --code:#171a2b;--codeText:#e8e9f2;--soft:#f0effb;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55}
+.con{min-height:100vh}
+header{position:relative;padding:12px 20px 10px;background:linear-gradient(110deg,#1d293d,#202d43 55%,#172338);color:#fff;border:0;border-bottom:2px solid #55c8f2;text-align:center;overflow:hidden;box-shadow:0 5px 18px #11182720}
+header:after{content:none}
+header h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(2rem,4.5vw,2.65rem);letter-spacing:.2px;color:#8bdcff;margin-bottom:0;line-height:1.15;text-shadow:0 2px 8px #0005}
+header p{color:#f2f5fb;font-family:Georgia,'Times New Roman',serif;font-size:clamp(.92rem,2vw,1.18rem);margin-top:2px;line-height:1.35}
+.box{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:calc(100vh - 130px);height:auto;max-width:1600px;margin:auto}
+.left{position:sticky;top:0;align-self:start;height:calc(100vh - 0px);overflow-y:auto;padding:28px 18px;background:#fff;border-right:1px solid var(--line);scrollbar-width:thin}
+.list{font-size:.75rem;text-transform:uppercase;letter-spacing:1.7px;color:var(--muted);text-align:left;padding:0 12px 15px}
+.assignment{width:100%;min-height:46px;padding:11px 14px;margin:0 0 7px;border:1px solid transparent;border-radius:11px;background:transparent;color:#464960;display:flex;align-items:center;justify-content:flex-start;font-size:.94rem;font-weight:600;cursor:pointer;transition:.2s ease}
+.assignment:before{content:"";width:7px;height:7px;border-radius:50%;background:#c8c5d8;margin-right:12px;flex:none}
+.assignment:hover{background:var(--soft);color:var(--accent);transform:translateX(3px)}
+a{color:inherit;text-decoration:none}
+.right{min-width:0;padding:clamp(22px,4vw,54px);background:var(--paper);overflow:visible}
+.b{max-width:1180px;margin:0 auto;padding-bottom:60px;text-align:center}
+.hide{min-height:330px;margin:0 0 25px;padding:55px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,#fff,#f0effb);box-shadow:0 12px 35px #28244a0a}
+.hide h1{font-size:clamp(1.8rem,4vw,2.7rem);letter-spacing:-1px;color:var(--ink);padding:0}
+.hide .sub{max-width:560px;font-size:1.05rem;color:var(--muted);line-height:1.7}
+.hide .range{padding:8px 16px;border:1px solid #d8d3fb;border-radius:99px;background:#fff;color:var(--accent);font-size:.85rem;font-weight:700}
+input{display:none}
+label{cursor:pointer}
+span{display:none;background:transparent}
+#first:checked~.one,#two:checked~.two,#three:checked~.three,#four:checked~.four,#five:checked~.five,#six:checked~.six,#seven:checked~.seven,#eight:checked~.eight,#nine:checked~.nine,#ten:checked~.ten,#eleven:checked~.eleven,#twelwe:checked~.twelwe,#thirteen:checked~.thirteen,#fourteen:checked~.fourteen{display:block;margin-top:22px;animation:revealUp .35s ease both}\n@keyframes revealUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.b:has(input:checked) .hide{display:none}
+span h1{font-size:.82rem;text-transform:uppercase;letter-spacing:2px;text-align:left;color:#62677f;margin:30px auto 12px;width:100%;padding:0 0 0 2px;font-weight:800;display:flex;align-items:center;gap:10px}
+span h1:before{content:"";width:5px;height:17px;border-radius:8px;background:linear-gradient(180deg,#8b7cf0,#5144bf);display:inline-block}
+span h1:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#d9d6e8,transparent)}
+textarea{width:100%;max-width:100%;height:clamp(320px,48vh,520px);min-height:320px;resize:vertical;background:linear-gradient(145deg,#191d31,#121525);color:#f0efff;border:1px solid #343953;border-radius:18px;padding:30px 32px;line-height:1.85;font-size:1rem;font-family:Consolas,Monaco,'Courier New',monospace;display:block;margin:0 auto;white-space:pre;overflow:auto;tab-size:4;text-align:left;box-shadow:0 18px 38px #171a2b20,inset 0 1px 0 #ffffff0b;outline:none;scrollbar-color:#777b99 #20243a;scrollbar-width:thin;transition:border-color .2s,box-shadow .2s}
+textarea:focus{border-color:#8b7cf0;box-shadow:0 0 0 4px #6558d31a,0 18px 38px #171a2b20}
+textarea::selection{background:#6558d3;color:#fff}
+.out{width:100%;margin:0 auto 34px;padding:24px 28px;background:linear-gradient(145deg,#20263a,#171c2d);color:#bdf4cd;border:1px solid #343c55;border-radius:16px;font:.96rem/1.85 Consolas,Monaco,'Courier New',monospace;text-align:left;overflow-x:auto;white-space:pre;box-shadow:0 12px 28px #171a2b13;position:relative}
+.out:selection{background:#6558d3;color:#fff}
+@media(max-width:800px){
+ header{padding:12px 12px 10px}.box{display:flex;flex-direction:column}
+ .left{position:sticky;top:0;z-index:5;width:100%;height:auto;padding:12px 14px;border-right:0;border-bottom:1px solid var(--line);display:block;white-space:nowrap;overflow-x:auto;overflow-y:hidden}
+ .list{display:none}.assignment{display:inline-flex;width:auto;min-width:130px;margin:0 5px 0 0;padding:10px 13px;font-size:.85rem}
+ .right{padding:22px 14px}.hide{min-height:270px;padding:35px 18px}
+ }
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+
+    </style>
+</head>
+<body>
+    <div class="con">
+        <header>
+            <h1>Linux Assignments</h1>
+            <p>By - <strong>Sunil Fulwariya</strong> - BCA 1 Semester - Dezyne École College</p>
+        </header>
+        <div class="box">
+            <div class="left">
+                <h1 class="list">Explore programs</h1>
+                <label for="three" class="assignment a3">Assignment-1</label>
+                <label for="four" class="assignment a4">Assignment-2</label>
+                <label for="five" class="assignment a5">Assignment-3</label>
+                <label for="six" class="assignment a6">Assignment-4</label>
+                <label for="seven" class="assignment a7">Assignment-5</label>
+                <label for="eight" class="assignment a8">Assignment-6</label>
+                <label for="nine" class="assignment a9">Assignment-7</label>
+                <label for="ten" class="assignment a10">Assignment-8</label>
+                <label for="eleven" class="assignment a11">Assignment-9</label>
+                <label for="twelwe" class="assignment a12">Assignment-10</label>
+                <label for="thirteen" class="assignment a13">Assignment-11</label>
+                <label for="fourteen" class="assignment a14">Assignment-12</label>
+            </div>
+            <div class="right">
+                <div class="b">
+                    <div class="hide">
+                        <h1>Shell Programming Lab</h1>
+                        <p class="sub">A collection of 12 practical shell exercises. Select any assignment to view its Shell Script and sample Output.</p>
+                        <p class="range">12 PRACTICAL PROGRAMS</p>
+                    </div>
+
+
+                    <!-- ----------------------------------Assignment-03---------------------------------- -->
+
+
+                    <input type="radio" name="assignment" id="three">
+<span class="three">
+                        <h1>Shell Script</h1>
+    <textarea readonly>echo "Enter Three Digit Number"
+read number
+
+sum=0
+
+while [ $number -gt 0 ]
+do
+	digit=$((number%10))
+	sum=$((sum+digit))
+	number=$((number/10))
+done
+
+echo "Sum of Three Digit Number is $sum"</textarea>
+</span>
+<span class="three">
+    <h1>Output</h1>
+    <pre class="out">$ ./assi3.sh
+Enter Three Digit Number
+676
+Sum of Three Digit Number is 19</pre>
+</span>
+
+
+                    <!-- ----------------------------------Assignment-04---------------------------------- -->
+
+
+                    <input type="radio" name="assignment" id="four">
+<span class="four">
+                        <h1>Shell Script</h1>
+<textarea readonly>echo "Marks of Subject One"
+read m1
+
+echo "Marks of Subject Two"
+read m2
+
+echo "Marks of Subject Three"
+read m3
+
+total=$((m1+m2+m3))
+per=$((total*100/300))
+
+echo "Total Marks are $total"
+echo "Percentage is $per%"</textarea>
+</span>
+<span class="four">
+    <h1>Output</h1>
+    <pre class="out">$ ./assi4.sh
+Marks of Subject One
+67
+Marks of Subject Two
+67
+Marks of Subject Three
+67
+Total Marks are 201
+Percentage is 67%</pre>
+</span>
+
+
+
+                    <!-- ----------------------------------Assignment-05---------------------------------- -->
+
+
+                    <input type="radio" name="assignment" id="five">
+<span class="five">
+    <h1>Shell Script</h1>
+<textarea readonly>echo "Enter First Number"
+read n1
+echo "Enter Second Number"
+read n2
+
+if [ $n1 -gt $n2 ]
+then
+	echo "Largest Number is - $n1"
+else
+	echo "Largest Number is - $n2"
+fi</textarea>
+</span>
+<span class="five">
+    <h1>Output</h1>
+    <pre class="out">$ ./assi5.sh
+Enter First Number
+67
+Enter Second Number
+65
+Largest Number is - 67</pre>
+</span>
+
+
+                    <!-- ----------------------------------Assignment-06---------------------------------- -->
+
+
+
+                    <input type="radio" name="assignment" id="six">
+<span class="six">
+    <h1>Shell Script</h1>
+<textarea readonly>echo "Age1"
+read a1
+echo "Age2"
+read a2
+echo "Age3"
+read a3
+
+if [ $a1 -gt $a2 ] && [ $a1 -gt $a3 ]
+then
+	largest=$a1
+elif [ $a2 -gt $a1 ] && [ $a2 -gt $a3 ]
+then
+	largest=$a2
+else
+	largest=$a3
+fi
+if [ $a1 -lt $a2 ] && [ $a1 -lt $a3 ]
+then
+        younger=$a1
+elif [ $a2 -lt $a1 ] && [ $a2 -lt $a3 ]
+then
+        younger=$a2
+else
+        younger=$a3
+fi
+
+dif=$((largest-younger))
+echo "Eldest age is $largest"
+echo "Youngest Age is $younger"
+echo "Difference is $dif"</textarea>
+</span>
+<span class="six">
+    <h1>Output</h1>
+    <pre class="out">$ ./assi6.sh
+Age1
+45
+Age2
+43
+Age3
+41
+Eldest age is 45
+Youngest Age is 41
+Difference is 4</pre>
+</span>
+
+
+                    <!-- ----------------------------------Assignment-07---------------------------------- -->
+
+
+
+                    <input type="radio" name="assignment" id="seven">
+<span class="seven">
+    <h1>Shell Script</h1>
+<textarea readonly>echo "Enter First Number"
+read a
+
+echo "Enter Second Number"
+read b
+
+echo "Enter Operator (+,-,/,*)"
+read op
+
+case $op in
+        +)
+                result=$((a+b))
+                ;;
+        -)
+                result=$((a-b))
+                ;;
+        /)
+
+                result=$((a/b))
+                ;;
+        \*)
+                result=$((a*b))
+                ;;
+        *)
+                echo "Invalid Operator"
+                ;;
+esac
+
+echo "Result for ($op) is $result"</textarea>
+</span>
+<span class="seven">
+    <h1>Output</h1>
+    <pre class="out">$ ./assi7.sh
+Enter First Number
+45
+Enter Second Number
+54
+Enter Operator (+,-,/,*)
++
+Result for (+) is 99</pre>
+</span>
+
+
+                    <!-- ----------------------------------Assignment-08---------------------------------- -->
+
+
+
+                    <input type="radio" name="assignment" id="eight">
+<span class="eight">
+    <h1>Shell Script</h1>
+<textarea readonly>echo "Enter Number"
+read n
+
+i=1
+fact=1
+
+while [ $i -le $n ]
+do
+        fact=$((fact*i))
+        i=$((i+1))
+done
+
+echo "Factorial of $n is $fact"</textarea>
+</span>
+<span class="eight">
+    <h1>Output</h1>
+    <pre class="out">$ ./assi8.sh
+Enter Number
+5
+Factorial of 5 is 120</pre>
+</span>
+
+
+                    <!-- ----------------------------------Assignment-09---------------------------------- -->
+
+
+
+                    <input type="radio" name="assignment" id="nine">
+<span class="nine">
+    <h1>Shell Script</h1>
+<textarea readonly>echo "Enter a Number"
+read num
+rev=0
+temp=$num
+while [ $num -gt 0 ]
+do
+     digit=$((num%10))
+     rev=$((rev*10+digit))
+     num=$((num/10))
+done
+
+echo "Reverse of $temp is $rev"</textarea>
+</span>
+<span class="nine">
+    <h1>Output</h1>
+    <pre class="out">$ ./assi9.sh
+Enter a Number
+12345
+Reverse of 12345 is 54321</pre>
+</span>
+
+
+
+                    <!-- ----------------------------------Assignment-10---------------------------------- -->
+
+
+
+                    <input type="radio" name="assignment" id="ten">
+<span class="ten">
+    <h1>Shell Script</h1>
+<textarea readonly>echo "Enter 10 Numbers"
+for ((i=0;i<10;i++))
+do
+	read arr[$i]
+done
+for((i=0;i<10;i++))
+do
+	for((j=0;j<9-i;j++))
+	do
+		if [ ${arr[$j]} -gt ${arr[$((j+1))]} ]
+		then
+			temp=${arr[$j]}
+			arr[$j]=${arr[$((j+1))]}
+			arr[$((j+1))]=$temp
+		fi
+	done
+done
+for value in "${arr[@]}"
+do
+	echo -n "$value "
+done</textarea>
+</span>
+<span class="ten">
+    <h1>Output</h1>
+    <pre class="out">$ ./assi10.sh
+Enter 10 Numbers
+9
+8
+7
+6
+5
+4
+3
+2
+1
+0
+0 1 2 3 4 5 6 7 8 9 </pre>
+</span>
+
+
+
+                    <!-- ----------------------------------Assignment-11---------------------------------- -->
+
+
+
+                    <input type="radio" name="assignment" id="eleven">
+<span class="eleven">
+    <h1>Shell Script</h1>
+<textarea readonly>echo "Enter 10 Number"
+
+for ((i=0; i<10; i++))
+do
+        read arr[$i]
+done
+count=0
+
+for ((i=0; i<10; i++))
+do
+        num=${arr[$i]}
+        flag=0
+
+        if [ $num -gt 1 ]
+        then
+                for ((j=2; j<num; j++))
+                do
+                        if [ $((num % j)) -eq 0 ]
+                        then
+                                flag=1
+                                break
+                        fi
+                done
+                if [ $flag -eq 0 ]
+                then
+                        count=$((count+1))
+                fi
+        fi
+done
+echo "Total Prime Numbers Are = $count"</textarea>
+</span>
+<span class="eleven">
+    <h1>Output</h1>
+    <pre class="out">$ ./assi11.sh
+Enter 10 Number
+10
+9
+8
+7
+6
+5
+4
+3
+2
+1
+Total Prime Numbers Are = 4</pre>
+</span>
+
+
+
+
+                    <!-- ----------------------------------Assignment-12---------------------------------- -->
+
+
+
+
+                    <input type="radio" name="assignment" id="twelwe">
+<span class="twelwe">
+        <h1>Shell Script</h1>
+<textarea readonly>echo "Enter First String -- "
+read s1
+echo "Enter Second String -- "
+read s2
+echo "Concatenated String is - $s1 $s2"</textarea>
+</span>
+<span class="twelwe">
+    <h1>Output</h1>
+    <pre class="out">$ ./assi12.sh
+Enter First String -- 
+Sahil
+Enter Second String -- 
+Mohammad
+Concatenated String is - Sahil Mohammad</pre>
+</span>
+
+
+
+                    <!-- ----------------------------------Assignment-13---------------------------------- -->
+
+
+
+                    <input type="radio" name="assignment" id="thirteen">
+<span class="thirteen">
+        <h1>Shell Script</h1>
+<textarea readonly>echo "Enter A String"
+read s
+upper=${s^^}
+low=${s,,}
+echo "UpperCase = $upper"
+echo "LowerCase = $low"</textarea>
+</span>
+<span class="thirteen">
+    <h1>Output</h1>
+    <pre class="out">$ ./assi13.sh
+Enter A String
+Example
+UpperCase = EXAMPLE
+LowerCase = example</pre>
+</span>
+
+
+
+                    <!-- ----------------------------------Assignment-14---------------------------------- -->
+
+
+
+
+                    <input type="radio" name="assignment" id="fourteen">
+<span class="fourteen">
+        <h1>Shell Script</h1>
+<textarea readonly>echo "Enter A number"
+read num
+
+temp=$num
+sum=0
+len=${#num}
+
+while [ $temp -gt 0 ]
+do
+        digit=$((temp%10))
+        power=$((digit**len))
+        sum=$((sum+power))
+        temp=$((temp/10))
+done
+
+if [ $sum -eq $num ]
+then
+        echo "$num Is Armstrong Number"
+else
+        echo "$num Is Not A Armstrong Number"
+fi</textarea>
+</span>
+<span class="fourteen">
+    <h1>Output</h1>
+    <pre class="out">$ ./assi14.sh
+Enter A number
+153
+153 Is Armstrong Number</pre>
+</span>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
